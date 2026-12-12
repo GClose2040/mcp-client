@@ -31,6 +31,7 @@ try:
     demo = gr.ChatInterface(
         fn=lambda message, history: str(agent.run(message)),
         examples=["Prime factorization of 68"],
+        cache_examples=False,  # don't run the agent at startup
         title="Agent with MCP Tools",
         description="This is a simple agent that uses MCP tools to answer questions."
     )
