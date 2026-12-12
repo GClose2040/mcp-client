@@ -25,7 +25,10 @@ mcp_client = MCPClient(
 try:
     tools = mcp_client.get_tools()
 
-    model = InferenceClientModel(token=os.getenv("HF_TOKEN"))
+    model = InferenceClientModel(
+        model_id="meta-llama/Llama-3.3-70B-Instruct",
+        token=os.getenv("HF_TOKEN"),
+    )
     agent = CodeAgent(tools=[*tools], model=model)
 
     demo = gr.ChatInterface(
